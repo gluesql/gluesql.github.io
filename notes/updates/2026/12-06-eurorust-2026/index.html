@@ -1,0 +1,1742 @@
+
+<!doctype html>
+<html lang="ko" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="EuroRust 2026에서 들은 발표, 현장에서 나눈 이야기, GlueSQL에서 해 보고 싶은 성능 측정을 사진과 함께 담았습니다.">
+      
+      
+        <meta name="author" content="Taehoon Moon">
+      
+      
+        <link rel="canonical" href="https://gluesql.org/notes/updates/2026/12-06-eurorust-2026/">
+      
+      
+        <link rel="prev" href="../../../blog/">
+      
+      
+        <link rel="next" href="../11-24-open-source-festival/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/gluesql-logo.png">
+      <meta name="generator" content="zensical-0.0.50">
+    
+    
+  
+    
+      
+        <title>EuroRust 2026 참가 후기 - GlueSQL 노트</title>
+      
+    
+  
+
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.62c9b9cc.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/modern/palette.dfe2e883.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  
+  <meta property="og:site_name" content="GlueSQL 노트">
+  <meta property="og:image" content="https://gluesql.org/notes/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GlueSQL 노트, 오픈소스 커뮤니티 블로그">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://gluesql.org/notes/assets/og.png">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-label="네비게이션"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#eurorust-2026" class="md-skip">
+          콘텐츠로 이동
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="상단/헤더">
+    <a href="../../.." title="GlueSQL 노트" class="md-header__button md-logo" aria-label="GlueSQL 노트" data-md-component="logo">
+      
+  <img src="../../../assets/gluesql-logo.png" alt="GlueSQL 노트">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="네비게이션">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            GlueSQL 노트
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              EuroRust 2026 참가 후기
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="검색">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="검색">
+  <button type="button" class="md-search__button">
+    검색
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="탭" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  홈
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../../blog/" class="md-tabs__link">
+          
+  
+  블로그
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="https://gluesql.org/docs/" class="md-tabs__link">
+        
+  
+  공식 문서
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="https://github.com/gluesql/gluesql" class="md-tabs__link">
+        
+  
+  GitHub
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="네비게이션" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="GlueSQL 노트" class="md-nav__button md-logo" aria-label="GlueSQL 노트" data-md-component="logo">
+      
+  <img src="../../../assets/gluesql-logo.png" alt="GlueSQL 노트">
+
+    </a>
+    GlueSQL 노트
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  홈
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../blog/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  블로그
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  블로그
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  EuroRust 2026 참가 후기
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  EuroRust 2026 참가 후기
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#10-14-helsing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        10월 14일 · BcnRust × Helsing 사전 밋업
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-15" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        10월 15일 · EuroRust 첫날
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10월 15일 · EuroRust 첫날">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        컴파일 시점 계산과 gccrs
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Chrome과 Boa의 Temporal 구현
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rust" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Krabby 컴파일러와 HID 시연
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Shopify 지표 데이터베이스의 동시성
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        게임쇼, Rust 타입 시스템, Chromium 이미지 코덱
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#el-tap" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        El Tap 저녁 모임
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        10월 16일 · EuroRust 둘째 날
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10월 16일 · EuroRust 둘째 날">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Blastbeat와 스트리밍 프록시
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#qt-rust" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Qt Bridges에서 객체를 공유하는 방법
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vortex-k23" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Vortex와 k23 빌드 시스템
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        원자적 연산, OpenTelemetry, 표준 트레이트
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        조명 테스트와 성능 측정
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        클로징 파티
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-17" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        10월 17일 · impl Day
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-18" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        10월 18일 · 몬주익 라이딩과 저녁 모임
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gluesql" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        GlueSQL에서 더 살펴볼 것
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-24-open-source-festival/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2026 오픈소스 페스티벌 안내
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-08-national-ai-service-recruitment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  국민AI서비스혁신추진단 전문임기제 공무원 11월 채용 안내
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-04-gluesql-development-directions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GlueSQL의 현재와 앞으로의 개발 방향
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-10-gluesql-js-opfs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  다시, 브라우저에서 쓰는 GlueSQL
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-27-national-ai-service-recruitment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  국민AI서비스혁신추진단 전문임기제 공무원 채용 안내
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-26-invisible-work-keeps-code-alive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  보이지 않는 일이 코드를 오래 살게 합니다
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-24-finding-gluesql-contributions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GlueSQL에서 기여할 문제를 찾고 코드를 읽는 방법
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-08-gluesql-july-contributions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GlueSQL 월간 기여 기록: 2026년 7월
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-06-gluesql-query-pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GlueSQL의 쿼리 계획이 실행 파이프라인으로 바뀌었습니다
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-03-gluesql-query-builder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GlueSQL의 Query Builder는 실행 계획을 직접 만듭니다
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-30-gluesql-planner-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GlueSQL의 planner는 어떤 일을 할까요
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-27-gluesql-store-traits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GlueSQL은 Store traits로 스토리지와 SQL 엔진을 연결합니다
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-22-gluesql-translate-module/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GlueSQL에는 왜 translate 모듈이 있을까요
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-21-open-source-contribution-opportunities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  오픈소스에 기여할 기회가 많은 이유
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-20-gluesql-sql-fixtures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GlueSQL test suite를 SQL fixture로 재구성
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-19-gluesql-line-coverage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GlueSQL의 line coverage 98%를 읽는 법
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://gluesql.org/docs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  공식 문서
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/gluesql/gluesql" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GitHub
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#10-14-helsing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        10월 14일 · BcnRust × Helsing 사전 밋업
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-15" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        10월 15일 · EuroRust 첫날
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10월 15일 · EuroRust 첫날">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        컴파일 시점 계산과 gccrs
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Chrome과 Boa의 Temporal 구현
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rust" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Krabby 컴파일러와 HID 시연
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Shopify 지표 데이터베이스의 동시성
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        게임쇼, Rust 타입 시스템, Chromium 이미지 코덱
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#el-tap" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        El Tap 저녁 모임
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        10월 16일 · EuroRust 둘째 날
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10월 16일 · EuroRust 둘째 날">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Blastbeat와 스트리밍 프록시
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#qt-rust" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Qt Bridges에서 객체를 공유하는 방법
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vortex-k23" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Vortex와 k23 빌드 시스템
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        원자적 연산, OpenTelemetry, 표준 트레이트
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        조명 테스트와 성능 측정
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        클로징 파티
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-17" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        10월 17일 · impl Day
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-18" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        10월 18일 · 몬주익 라이딩과 저녁 모임
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gluesql" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        GlueSQL에서 더 살펴볼 것
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+<p><strong>2026년 12월 6일 · 문태훈, 조형관</strong></p>
+<h1 id="eurorust-2026">EuroRust 2026 참가 후기</h1>
+<p>EuroRust는 유럽에서 열리는 Rust 개발자 컨퍼런스입니다. Rust 언어와 컴파일러를 개선하는 일부터 브라우저나 데이터베이스에 Rust를 적용한 사례까지 다룹니다. <a href="https://eurorust.eu/2026/">EuroRust 2026 공식 소개</a></p>
+<p><img alt="EuroRust 공식 사이트에 표시된 2026년 10월 14~17일 바르셀로나 행사 안내" height="850" loading="lazy" src="../../../assets/eurorust-2026/official-site.png" style="height: auto" width="1280" /></p>
+<p><em>EuroRust 2026 공식 사이트 첫 화면. 10월 14~17일은 본행사와 부대 행사를 합친 일정입니다.</em></p>
+<p>저희는 10월 15일과 16일 바르셀로나에서 열린 본행사에 참가했습니다. 전날에는 현지 Rust 밋업에 갔고, 본행사가 끝난 다음 날에는 참가자들이 직접 주제를 제안하는 impl Day에도 참가했습니다. 발표장 밖에서도 만남이 이어졌습니다. 작년에 봤던 개발자들과 저녁을 먹고, 클로징 파티에서 다시 마주치고, 일요일 밤에는 바르셀로나에서 친구를 다시 만났습니다.</p>
+<p>본행사에선 함께 들은 발표도 있었고, 듣고 싶은 발표가 겹치면 한 사람은 메인 무대로, 다른 사람은 사이드 트랙으로 갔습니다. 각자 들은 발표와 현장에서 나눈 이야기를 날짜순으로 담았습니다. <a href="https://eurorust.eu/2026/schedule/">EuroRust 2026 일정</a> · <a href="https://www.youtube.com/playlist?list=PLDiH7Ix4u0ZA">EuroRust 2026 영상 모음</a></p>
+<h2 id="10-14-helsing">10월 14일 · BcnRust × Helsing 사전 밋업</h2>
+<p>바르셀로나의 자전거 인프라가 잘 갖춰져 있다는 얘기를 듣고 브롬톤을 가져갔습니다. 직접 타 보니 차도와 분리된 자전거 전용도로가 잘 이어져 있었고, 교차로에는 자전거 전용 신호등까지 있었습니다.</p>
+<p>본행사 전날, 밋업에 가는 길에 자전거 가방을 만드는 Valeria’s 공방에 들렀습니다.</p>
+<p class="photo-grid photo-grid--portrait"><img alt="차도와 분리된 바르셀로나의 자전거 전용도로" loading="lazy" src="../../../assets/eurorust-2026/barcelona-bike-lane.jpg" style="object-position: center bottom" />
+<img alt="자전거 가방과 부품이 놓인 Valeria’s 공방 작업대" loading="lazy" src="../../../assets/eurorust-2026/valerias-workbench.jpg" /></p>
+<p><em>바르셀로나의 자전거 전용도로와 Valeria’s 공방 작업대.</em></p>
+<p>그곳에서 고른 지도 무늬 가방을 브롬톤에 달고 Helsing의 바르셀로나 사무실로 향했습니다. Helsing은 국방 분야에 쓰이는 AI 소프트웨어와 시스템을 개발하는 유럽 방산 기술 기업입니다. 현지 Rust 커뮤니티 BcnRust가 이 회사와 함께 연 스물두 번째 밋업이었습니다. 모임이 건물 옥상에서 열려 자전거를 들고 올라갔습니다. <a href="https://helsing.ai/company">Helsing 회사 소개</a> · <a href="https://luma.com/qs76y3fc">BcnRust 밋업 안내</a></p>
+<p class="photo-grid photo-grid--portrait"><img alt="Valeria’s 공방에서 지도 무늬 가방을 단 초록색 브롬톤과 뒤에 접어 둔 주황색 브롬톤" loading="lazy" src="../../../assets/eurorust-2026/valerias-workshop-bromptons.jpg" />
+<img alt="밋업 참가자들이 모인 Helsing 옥상과 난간 너머로 보이는 바르셀로나" loading="lazy" src="../../../assets/eurorust-2026/helsing-rooftop.jpg" /></p>
+<p><em>밋업에 가기 전 들른 Valeria’s 공방과 밋업이 열린 Helsing 옥상.</em></p>
+<p>Ratatui 메인테이너인 Orhun Parmaksız가 먼저 나와 Rust로 만든 3D 터미널 에뮬레이터를 소개했습니다. 발표가 끝나고 Orhun과 잠깐 이야기하면서 Glues를 만든 얘기를 꺼냈습니다. 예전에 Ratatui 커뮤니티에 소개했던 터미널 노트 앱인데, 그때 Orhun이 LinkedIn에도 공유해 줬습니다. 꽤 시간이 지났는데도 앱을 기억하고 있어서 반가웠습니다. <a href="https://github.com/gluesql/glues">Glues 저장소</a></p>
+<p class="photo-grid photo-grid--portrait"><img alt="Helsing 옥상 바닥에 놓인 검은색 사족보행 로봇" loading="lazy" src="../../../assets/eurorust-2026/helsing-quadruped.jpg" />
+<img alt="옥상에 모인 청중 앞에서 3D 터미널 에뮬레이터를 소개하는 Orhun Parmaksız" loading="lazy" src="../../../assets/eurorust-2026/helsing-terminal-talk.jpg" /></p>
+<p><em>옥상에서 본 사족보행 로봇과 Orhun의 3D 터미널 발표.</em></p>
+<p>Helsing 엔지니어 Jon Gjengset의 다음 발표는 주석에 관한 이야기였습니다. 저희는 그동안 GlueSQL에서 가급적 주석을 줄여 왔습니다. 코드를 고치면서 주석까지 같이 고치는 걸 놓치기 쉽고, 예전 동작을 설명하는 주석이 남으면 읽는 사람이 오히려 헷갈립니다. 그래서 코드만 읽어도 동작과 의도를 알 수 있게 쓰려고 했습니다.</p>
+<p>Jon이 짚어 준 건 코드만 읽어서는 알기 어려운 맥락이었습니다. 코드에 처리 순서가 나와 있어도 왜 그 순서를 지켜야 하는지까지 알기는 어려울 때가 있습니다. 요즘은 AI로 코드 변경을 검토할 때 동작이 바뀌었는데 주석이 그대로 남은 곳까지 꼼꼼히 짚어 줘서, 코드와 주석을 같이 관리하기가 한결 수월해졌습니다. 저희도 이제 왜 그렇게 구현했는지 코드에 드러나지 않는 곳에는 주석을 남기고 있습니다.</p>
+<p class="photo-grid photo-grid--portrait"><img alt="Jon Gjengset의 주석 발표와 제목 슬라이드" loading="lazy" src="../../../assets/eurorust-2026/helsing-comments-talk.jpg" />
+<img alt="코드와 주석이 각각 어떤 역할을 하는지 설명하는 Jon Gjengset의 슬라이드" loading="lazy" src="../../../assets/eurorust-2026/helsing-comments-slide.jpg" /></p>
+<p><em>Jon은 코드와 주석의 역할을 “Code is how. Comments are why.”라는 말로 설명했습니다.</em></p>
+<p>옥상에서는 이곳에서 일하는 개발자들과도 이야기를 나눴습니다. 그중 한국에서 일하다 스페인으로 옮겨 바르셀로나에 자리 잡은 개발자와 나눈 대화가 기억에 남습니다. 밋업이 끝나고는 다시 자전거를 타고 돌아왔습니다.</p>
+<p class="photo-grid photo-grid--portrait"><img alt="해가 진 뒤에도 옥상에서 이야기를 나누는 밋업 참가자들" loading="lazy" src="../../../assets/eurorust-2026/helsing-rooftop-at-night.jpg" />
+<img alt="밤에 불이 켜진 사그라다 파밀리아 앞의 주황색과 초록색 브롬톤" loading="lazy" src="../../../assets/eurorust-2026/sagrada-familia-bromptons.jpg" /></p>
+<p><em>해가 진 뒤에도 대화가 이어진 Helsing 옥상과 그날 밤 사그라다 파밀리아 앞에 세워 둔 브롬톤 두 대.</em></p>
+<h2 id="10-15">10월 15일 · EuroRust 첫날</h2>
+<p><img alt="첫날 오전 EuroRust 메인 무대와 객석" loading="lazy" src="../../../assets/eurorust-2026/day1-main-stage.jpg" width="70%" /></p>
+<p><em>첫날 오전, Oli Scherer의 발표를 앞둔 Auditori L’illa 메인 무대.</em></p>
+<h3 id="_1">컴파일 시점 계산과 gccrs</h3>
+<p>첫 발표는 Oli Scherer의 컴파일 시점 계산 이야기였습니다. Ada의 정수 타입을 예로 든 설명이 특히 기억에 남았습니다. Ada에서는 정수 타입에 허용 범위를 적어 둘 수 있습니다. 이를테면 ‘100 이상인 정수’를 타입으로 표현하는 식입니다. Rust의 <code>const fn</code>과 컴파일 시점의 <code>assert</code>도 코드가 실행되기 전에 어떤 조건까지 검사할 수 있는지 생각하면서 들으니 재미있었습니다. 이어 소개된 리플렉션은 그 범위를 더 넓히려는 아이디어였습니다. <a href="https://www.youtube.com/watch?v=e31w0aroN10">컴파일 시점 계산 발표 영상</a></p>
+<p>이어진 gccrs 발표는 GCC로 Linux 커널의 Rust 코드를 컴파일하는 작업에 관한 것이었습니다. 커널에서 돌아가는 코드는 <code>std</code> 없이 빌드하더라도, 빌드 중에 호스트에서 실행하는 프로시저 매크로의 의존성을 따라가면 <code>std</code>가 다시 등장합니다. 팀은 작은 커널 크레이트부터 빌드해 보며 추가로 지원해야 할 Rust 기능과 의존성 처리 방식을 확인하고 있었습니다. Linux 커널 이야기에서 Dreamcast까지 나온 게 재미있었습니다. 오래된 기기에도 Rust 코드를 가져갈 수 있다면 해볼 만한 일이 더 생기겠다는 생각이 들었습니다. <a href="https://www.youtube.com/watch?v=bXcpaPosWUY">gccrs 발표 영상</a></p>
+<p><img alt="gccrs 발표에서 Dreamcast와 BPF 실험을 소개하는 슬라이드" loading="lazy" src="../../../assets/eurorust-2026/gccrs-dreamcast.jpg" /></p>
+<h3 id="_2">Chrome과 Boa의 Temporal 구현</h3>
+<p>Shane Carr는 자바스크립트의 날짜·시간 API인 Temporal을 Chrome에 넣은 과정을 설명했습니다. 예를 들어 윤달이 있는 달력에서는 단순히 ‘몇 번째 달’이라고 해서 어느 달인지 알기 어렵습니다. 발표에서는 히브리력의 월을 식별하는 <code>monthCode</code>를 읽었을 때, 그 호출이 실제로 어디를 지나는지 보여줬습니다.</p>
+<p>Rust로 작성된 Boa는 <code>temporal_rs</code>를 호출하고, C++로 작성된 V8은 Diplomat이 만든 연결 코드를 거쳐 같은 라이브러리를 호출합니다. <code>temporal_rs</code>는 ICU4X에 달력 규칙 처리를 맡깁니다. 달력 계산 자체가 틀렸다면 두 엔진이 공유하는 구현에서 고치고 같은 적합성 테스트로 확인할 수 있습니다. 한 엔진에서만 틀린다면 그 엔진의 연결 코드나 데이터 제공 방식을 먼저 봅니다. <a href="https://www.youtube.com/watch?v=vmRk158COIQ">Shipping Temporal 발표 영상</a></p>
+<p><img alt="Boa와 V8이 temporal_rs와 ICU4X를 공유하는 구성도와 발표자" loading="lazy" src="../../../assets/eurorust-2026/temporal-boa-v8.jpg" /></p>
+<h3 id="rust">Krabby 컴파일러와 HID 시연</h3>
+<p>점심 뒤 사이드 트랙에선 Arya Dradjica가 실험용 Rust 컴파일러 Krabby의 쿼리 시스템을 소개했습니다. 컴파일러가 어떤 항목의 타입을 구하려면 다른 항목의 타입이나 이미 계산한 결과가 필요할 수 있습니다. Capillary는 이런 작업을 쿼리 함수로 표현하고, 실행 중에 어떤 쿼리를 호출했는지 추적해 결과를 저장합니다. 입력이 바뀌면 이 기록을 보고 어떤 계산을 다시 해야 할지 판단할 수 있습니다. <a href="https://www.youtube.com/watch?v=vJMHn-NO3mA">Krabby 발표 영상</a></p>
+<p>그다음 Frank Lyaruu의 HID 발표에서는 손으로 돌릴 수 있는 노브를 직접 보여줬습니다. 처음에는 설명을 한 번에 따라가기 어려웠습니다. 센서는 손의 움직임을 읽고, 모터는 노브를 돌릴 때 손에 전해지는 감각을 만듭니다. 펌웨어가 그 움직임을 입력값으로 바꿔 PC로 보내는 과정까지 보니 부품과 코드가 각각 무슨 일을 하는지 이해할 수 있었습니다. 장치가 PC에 처음 연결될 때 입력값의 형식을 알려줍니다. 실제로 노브를 돌릴 때는 이미 알려 준 형식에 맞춰 값만 보내면 됩니다. 발표용 블루투스 리모컨도 이 흐름을 보여주는 작은 예였습니다. <a href="https://www.youtube.com/watch?v=Hhtdf0bQBks">HID 발표 영상</a></p>
+<p class="photo-grid photo-grid--mixed"><img alt="쿼리 간 의존성과 결과 캐시를 설명하는 Krabby 발표" loading="lazy" src="../../../assets/eurorust-2026/krabby-queries.jpg" />
+<img alt="모터가 달린 노브의 실물 시연을 보여주는 화면" loading="lazy" src="../../../assets/eurorust-2026/hid-knob.jpg" /></p>
+<p><em>사이드 트랙의 Krabby 발표와 메인 무대의 입력 장치 시연.</em></p>
+<h3 id="_3">Shopify 지표 데이터베이스의 동시성</h3>
+<p>Shopify의 Filip Petkovski는 모니터링용 지표 데이터베이스에서 읽기 락을 오래 유지하면 새 데이터를 쓰는 작업이 대기하는 문제를 보여줬습니다. 예제에서는 읽는 범위를 넓히자 짧은 조회 때는 눈에 띄지 않던 대기가 드러났습니다. 해결책은 각 버퍼에 쓰는 쪽을 하나로 정하고, 이미 공개한 데이터는 그대로 두면서 뒤에만 새 데이터를 붙이는 것이었습니다. 기존 데이터 주소가 바뀌지 않도록 공간도 여러 세그먼트로 늘립니다.</p>
+<p>이 설계에서 중요한 건 새 값을 기록한 뒤 읽을 수 있는 범위를 공개하는 순서입니다. 발표자는 그 순서를 일부러 바꾼 예제에서 일반 테스트가 통과해도 Miri가 데이터 경합을 찾아내는 모습을 보여줬습니다. 질의응답에선 같은 위치를 여러 작성자가 갱신하는 경우도 다뤘습니다. 구현이 복잡해지는 만큼 실제 읽기·쓰기 부하에서 성능을 측정한 뒤 도입할지 판단해야 한다는 답변이었습니다. <a href="https://eurorust.eu/2026/talks/running-safely-with-scissors-lock-free-concurrency-for-maximum-throughput/">Shopify 세션 안내</a></p>
+<p><img alt="버퍼마다 작성자 한 명이 데이터를 넣고 여러 독자가 읽는 구조" loading="lazy" src="../../../assets/eurorust-2026/shopify-buffers.jpg" /></p>
+<h3 id="_4">게임쇼, Rust 타입 시스템, Chromium 이미지 코덱</h3>
+<p>오후에는 Amos Wenger와 Tris Oaten이 진행한 게임쇼도 있었습니다. 게임이 시작되기 전에 패널들이 두 팀으로 나뉘어 소개됐습니다. 각 팀이 코드를 읽고 숨은 문제를 찾는 게임이었습니다.</p>
+<p>타입 시스템 발표에서는 Rust 컴파일러가 어떤 코드를 허용할지 정하는 규칙을 어떻게 다듬는지 들었습니다. 예를 들어 한 분기에서만 참조를 반환하는 경우에도, 현재 검사기가 다른 분기에서의 변경과 충돌한다고 판단할 수 있습니다. Polonius는 실행 경로에 따라 어떤 빌림이 남아 있는지 더 정밀하게 보려는 작업입니다. 판정 규칙 하나를 바꿔도 기존 코드의 타입 추론이나 컴파일 시간, 오류 메시지까지 달라질 수 있다는 설명도 나왔습니다. 전에 GlueSQL 노트에 썼던 never 타입 안정화도 그 긴 작업의 한 예로 다시 볼 수 있었습니다. <a href="../08-26-invisible-work-keeps-code-alive/">보이지 않는 일이 코드를 오래 살게 합니다</a></p>
+<p>마지막은 Chromium 이미지 코덱 발표였습니다. Rust 디코더와 기존 C++ 디코더에 같은 입력을 넣어 비교하니 투명도에 관한 표시는 달라도 실제 픽셀이 같은 경우가 있었습니다. 팀은 픽셀을 검사한 뒤 그 차이를 허용했습니다. 또 다른 입력에서는 데이터를 조금 더 받자 디코더가 처음 알려준 이미지 크기를 바꿨습니다. Blink가 이미 처음 크기를 사용하고 있었기 때문에 이 경우에는 수정이 필요했습니다. 팀은 Skia의 테스트를 돌리고, 브라우저에서 사용자가 이미지를 열 때 실제로 어떤 경로를 거치는지도 살폈습니다. 여러 저장소의 변경 순서를 맞추고, 새 코덱을 일부 사용자에게 먼저 적용하고, 문제가 생기면 비활성화할 수 있게 하는 일도 코덱 교체 과정의 일부였습니다. <a href="https://eurorust.eu/2026/schedule/">Chromium 코덱 발표</a></p>
+<p><img alt="기존 C++ 디코더와 새 Rust 디코더의 결과를 비교하는 Chromium 발표 슬라이드" loading="lazy" src="../../../assets/eurorust-2026/chromium-tests.jpg" /></p>
+<h3 id="el-tap">El Tap 저녁 모임</h3>
+<p>발표가 끝나고 작년에 알게 된 개발자들과 다시 만났습니다. 서서 이야기하다가 다 같이 근처 El Tap으로 걸어갔습니다. 테이블에 초록 고추와 소스를 얹은 감자, 튀김, 작은 팬에 담긴 소시지가 올라왔습니다. 음식과 맥주를 곁들여 한참 이야기했고, 다음 날 클로징 파티에서 다시 마주쳤습니다.</p>
+<p class="photo-grid photo-grid--food"><img alt="튀김과 흰 소스" class="photo-grid__rotated" loading="lazy" src="../../../assets/eurorust-2026/el-tap-fried-bites.jpg" style="object-position: center 72%" />
+<img alt="접시에 담긴 초록 고추" loading="lazy" src="../../../assets/eurorust-2026/el-tap-peppers.jpg" style="object-position: center 56%" />
+<img alt="소스를 올린 감자" loading="lazy" src="../../../assets/eurorust-2026/el-tap-potatoes.jpg" style="object-position: center 60%" />
+<img alt="작은 팬에 담긴 소시지" loading="lazy" src="../../../assets/eurorust-2026/el-tap-sausage.jpg" style="object-position: center 61%" /></p>
+<p><em>첫날 저녁 El Tap에서 함께 먹은 음식.</em></p>
+<h2 id="10-16">10월 16일 · EuroRust 둘째 날</h2>
+<p><img alt="Rust가 C++과 Python에 미치는 영향을 다룬 둘째 날 기조연설" loading="lazy" src="../../../assets/eurorust-2026/day2-main-stage.jpg" /></p>
+<p>둘째 날 아침, Cristián Maureira-Fredes는 Rust가 C++과 Python에 미치는 영향을 이야기했습니다. Python 라이브러리나 도구를 쓰다 보면 자기 프로젝트에 Rust를 도입한 적이 없어도 내부에서 돌아가는 Rust 코드를 쓰기도 합니다. 라이브러리를 배포하는 쪽에서는 사용자 환경이 달라도 설치할 수 있는지, 기존 코드와 함께 돌아가는지 챙겨야 합니다. 그런 요구가 다시 Rust의 빌드 도구와 여러 플랫폼을 지원하는 방식에 영향을 준다는 게 발표의 요지였습니다.</p>
+<h3 id="_5">Blastbeat와 스트리밍 프록시</h3>
+<p>열한 시에 저희는 메인 무대와 사이드 트랙으로 나뉘었습니다. 메인 무대에서는 Meta의 <strong>Blastbeat</strong> 이야기가 나왔습니다. 오래된 C++ 네트워크 관측 에이전트를 Rust로 옮기며, 송신에서는 <code>io_uring</code>으로 여러 요청을 한꺼번에 제출했습니다. 수신에서도 시험한 결과, 당시 장비와 드라이버에선 <code>epoll</code>을 사용한 경로가 더 빨랐습니다. 팀은 송신과 수신에 다른 방식을 적용한 뒤 기존 프로그램과 새 프로그램을 같은 환경에서 여러 번 비교했습니다. 패킷과 타임스탬프가 제대로 짝지어지는지 확인했고, 운영 장비 일부에도 먼저 배포해 실제 환경에서 검증했습니다. <a href="https://eurorust.eu/2026/talks/blastbeat-when-a-decade-of-c-meets-rust-and-io-uring/">Blastbeat 발표 안내</a></p>
+<p>같은 시각 사이드 트랙에서는 Sanskar Jaiswal이 <strong>스트리밍 프록시</strong>를 설명했습니다. 큰 파일을 보내는 중간에 서버가 더 받을 수 없다는 응답을 보낼 수 있습니다. 프록시는 이때 요청 본문을 어디까지 넘겼는지, 응답을 이미 사용자에게 보내기 시작했는지, 두 방향 중 무엇을 멈출지 판단해야 합니다. 발표에서는 전송이 중간에 취소돼도 어디까지 보냈는지 알 수 있게 상태를 남기고, 메시지가 어디서 끝났는지 확인한 연결만 풀에 돌려보내는 방법을 보여줬습니다.</p>
+<p><img alt="스트리밍 프록시에서 요청과 응답이 겹쳐 진행되는 그림" loading="lazy" src="../../../assets/eurorust-2026/streaming-proxy.jpg" /></p>
+<p><em>사이드 트랙에서 본 스트리밍 프록시의 요청·응답 흐름.</em></p>
+<h3 id="qt-rust">Qt Bridges에서 객체를 공유하는 방법</h3>
+<p>메인 무대로 돌아와 Matthias Rauter의 <strong>Qt Bridges</strong> 발표를 함께 들었습니다. 화면의 버튼을 누르면 QML에서 Rust 객체의 메서드를 호출할 수 있습니다. Rust 메서드가 값을 바꾼 뒤 Qt 신호를 보낼 때 문제가 생길 수 있습니다. 원래 메서드가 끝나기 전에 QML이 그 신호를 받아 같은 Rust 객체를 다시 호출하면 빌림이 충돌할 수 있습니다.</p>
+<p>발표에서는 객체를 빌린 상태를 보관해 뒀다가 같은 호출 흐름에서 다시 들어오면 허용된 범위에서 그 참조를 이어 쓰는 방법을 보여줬습니다. 이어서 발표자는 QML에서 Rust 객체에 접근하는 데 쓰던 프록시를 제거했습니다. Rust 쪽에서 원래 객체를 유지했기 때문에 QML에서 다시 접근할 때 새 프록시를 만들어 연결할 수 있었습니다. 화면과 Rust가 같은 객체를 쓰더라도 프록시와 실제 객체의 수명은 따로 관리할 수 있다는 예였습니다.</p>
+<p><img alt="Matthias Rauter의 Qt Bridges 발표 제목 화면" loading="lazy" src="../../../assets/eurorust-2026/qt-bridges.jpg" /></p>
+<h3 id="vortex-k23">Vortex와 k23 빌드 시스템</h3>
+<p>점심 뒤에도 저희는 두 트랙으로 나뉘었습니다. 사이드 트랙에서는 <strong>Vortex</strong> 이야기를 들었습니다. Vortex는 같은 논리 타입을 여러 방식으로 저장할 수 있게 만든 컬럼형 포맷입니다. 문자열이 반복된다면 각 행의 문자열을 그대로 두는 대신 문자열 사전과 번호로 나눌 수 있습니다. 번호가 여러 번 이어지면 그 반복 구간을 따로 기록하고, 구간을 표현하는 숫자도 작은 비트 폭으로 저장할 수 있습니다. 예를 들어 특정 문자열과 같은지 검사할 때는 사전의 값마다 한 번만 비교합니다. 각 행에서는 그 행에 저장된 번호로 비교 결과를 찾으면 됩니다. 압축된 표현을 연산에도 쓸 수 있다는 점이 인상적이었습니다.</p>
+<p>같은 시간 메인 무대에서는 Jonas Kruckenberg가 <strong>k23 빌드 시스템</strong>을 소개했습니다. 운영체제 이미지 하나를 만들려면 부트로더와 커널을 서로 다른 타깃과 옵션으로 빌드하고, 다시 그 결과를 합쳐야 합니다. 팀은 Cargo에 <code>xtask</code>와 <code>just</code>를 붙여 작업하다가 Buck2에서 소스·툴체인·타깃을 빌드 입력으로 선언하는 방식을 택했습니다. 빌드 입력을 명시하면 서로 의존하지 않는 작업을 병렬로 실행할 수 있고, 입력이 같은 작업은 다른 머신에서 얻은 결과를 재사용할 수 있습니다. 이전에 Cargo로 간단히 실행하던 벤치마크와 동시성 테스트에는 Buck2에서 직접 규칙을 만들어야 했습니다. <a href="https://eurorust.eu/2026/talks/build-systems-when-your-systems-need-systems-to-build/">k23 빌드 세션 안내</a></p>
+<p><img alt="사이드 트랙에서 Vortex가 어떤 포맷인지 설명하는 발표자와 청중" loading="lazy" src="../../../assets/eurorust-2026/vortex.jpg" /></p>
+<h3 id="_6">원자적 연산, OpenTelemetry, 표준 트레이트</h3>
+<p>Martin Ombura Jr.는 뮤텍스, <code>Arc</code>, 채널, Rayon을 예로 들어 원자적 연산을 설명했습니다. 여러 예제를 따라가면서 스레드 사이에 어떤 순서를 보장해야 하는지 큰 흐름을 잡을 수 있었습니다. 발표에서 다룬 <code>Arc</code>는 복제와 해제에 서로 다른 순서를 씁니다. 복제할 때는 이미 유효한 참조를 갖고 있고, 마지막 참조를 내려놓을 때는 다른 스레드의 사용이 전부 끝난 뒤 값을 해제해야 합니다. 전날 Shopify 사례에서도 새 값을 쓴 뒤 읽을 범위를 공개하는 순서가 중요했습니다. <code>Arc</code>도 어떤 작업이 끝난 다음에 값을 해제해야 하는지부터 보니 이해하기 쉬웠습니다.</p>
+<p>OpenTelemetry 발표에선 텔레메트리가 한꺼번에 들어올 때의 처리 비용을 다뤘습니다. 발표에서는 코어마다 실행 단위를 두고, 받은 Protobuf 데이터를 레코드별 Rust 객체로 만드는 단계를 줄여 Arrow의 열 형식으로 변환하는 흐름을 보여줬습니다. 질의응답에서는 한 파이프라인에서 받은 데이터를 토픽으로 보내 여러 파이프라인에 후속 작업을 나눠 주는 구조도 다뤘습니다. <a href="https://eurorust.eu/2026/talks/building-a-high-performance-thread-per-core-zero-copy-opentelemetry-engine-in-rust/">OpenTelemetry 세션 안내</a></p>
+<p>그다음 Andre Bogus의 표준 트레이트 발표에선 <code>AsRef</code>와 <code>Borrow</code>의 차이를 <code>HashMap</code> 예로 설명했습니다. <code>String</code> 키를 저장해도 조회할 때 매번 새 문자열을 만들 필요는 없습니다. <code>&amp;str</code>로 빌려 조회하려면 두 표현의 동등성 판단과 해시가 맞아야 합니다. <code>Borrow</code>는 그 조건을 트레이트의 계약으로 둡니다.</p>
+<p class="photo-grid"><img alt="Arc의 마지막 참조를 해제할 때 동기화가 필요한 이유를 설명하는 슬라이드" loading="lazy" src="../../../assets/eurorust-2026/atomic-arc.jpg" />
+<img alt="빌린 Protobuf 입력에서 Arrow로 변환하는 경로를 그린 발표 슬라이드" loading="lazy" src="../../../assets/eurorust-2026/direct-to-arrow.jpg" /></p>
+<p><em>원자적 연산 발표의 Arc 예제와 OpenTelemetry 발표의 Arrow 변환 경로.</em></p>
+<h3 id="_7">조명 테스트와 성능 측정</h3>
+<p>오후 다섯 시에도 발표가 겹쳐, 저희는 Uwe Pachler의 <strong>The Lämp</strong>와 Paweł Urbanek의 <strong>hotpath-rs</strong>를 나눠 들었습니다. The Lämp에서는 갓이 펼쳐지는 IKEA 조명에 모터를 달고 스마트홈에서 열림 정도를 조절했습니다. 물리 버튼과 원격 명령은 모터를 맡은 태스크에 원하는 상태를 전달합니다. 가장 최근 명령을 반영하도록 만들고, 실제 조명에서 기록한 입력과 타이머 이벤트를 시뮬레이션에서 재생해 테스트했습니다. 모터가 움직이는 데 걸리는 몇 초를 매번 기다리지 않아도 이벤트가 들어오는 순서를 재현할 수 있었습니다.</p>
+<p>hotpath-rs 발표에서는 함수 실행 시간과 할당량을 기록하고, 채널 같은 단위에도 선택적으로 계측을 붙이는 예를 봤습니다. 발표를 듣다가 리뷰 중이던 GlueSQL의 쿼리 관측 PR이 떠올랐습니다. 오프라인 모임에서도 여러 번 이야기한 주제였습니다. <a href="https://github.com/panarch/geam">Geam</a>의 성능을 측정할 때 Mac mini에서 실행 시간이 오르내린 적이 있습니다. 같은 입력으로 실행하고 함수 호출 횟수와 할당량도 같이 기록하면 실행 시간이 달라진 원인을 찾는 데 도움이 될 것 같았습니다. <a href="https://eurorust.eu/2026/talks/beyond-flamegraphs-precise-rust-profiling-with-hotpath-rs/">hotpath-rs 발표 안내</a> · <a href="https://github.com/gluesql/gluesql/pull/1974">GlueSQL 쿼리 관측 PR</a></p>
+<p><img alt="Rust 채널에 선택적으로 계측하는 코드를 화면에 띄운 hotpath-rs 발표" loading="lazy" src="../../../assets/eurorust-2026/hotpath.jpg" width="70%" /></p>
+<p>메인 무대의 마지막 발표는 <em>Beyond cargo build</em>였습니다. 빌드 스크립트가 패키지 밖의 설정을 읽는데 그 입력이 변경 감지 대상에 들어 있지 않으면, 설정을 바꾼 뒤에도 예전 산출물이 남을 수 있습니다. 그 상태에서 테스트가 통과하면 기대한 코드를 검증했는지부터 다시 확인해야 합니다. 전날 본 Krabby에서는 Capillary가 실행 중에 쿼리 간 의존성을 기록했습니다. 이날 본 k23 빌드에서는 소스와 툴체인 같은 입력을 미리 선언했습니다. 두 사례에서 이 정보는 입력이 바뀌면 어디까지 다시 계산할지 정하는 데 쓰였습니다.</p>
+<h3 id="_8">클로징 파티</h3>
+<p>행사장 아래로 이어진 통로를 따라 내려가니 클럽 같은 공간이 나왔습니다. 그곳에서 클로징 파티가 열렸습니다. 전날 El Tap에서 만난 개발자들과 다시 마주쳤습니다.</p>
+<p>유럽에서 온 개발자들과 얘기하다가 같이 테이블 축구를 했습니다. 막상 해 보니 보기보다 어려웠습니다. 잘하는 개발자 한 분이 합류해서 2대2로 했는데, 그분은 골키퍼와 수비 줄을 능숙하게 움직였습니다. 테이블 축구에서 실력 차이가 이 정도로 날 줄은 몰랐습니다. 선수 모형을 보면서 지역마다 테이블 축구가 조금씩 다른지도 이야기했습니다. 파티가 끝난 뒤에도 맥주를 마시러 자리를 옮겨 이야기를 이어가는 일행이 있었습니다.</p>
+<p class="photo-grid photo-grid--portrait"><img alt="보랏빛 조명 아래 EuroRust 화면과 클로징 파티 참가자들" loading="lazy" src="../../../assets/eurorust-2026/closing-party-venue.jpg" />
+<img alt="EuroRust 클로징 파티의 테이블 축구" loading="lazy" src="../../../assets/eurorust-2026/closing-party.jpg" /></p>
+<h2 id="10-17">10월 17일 · impl Day</h2>
+<p>impl Day는 참가자들이 주제를 제안하고 함께 프로그램을 만드는 언컨퍼런스입니다. 관심 있는 주제에 모여 프로젝트를 소개하거나 기술 문제를 토론하고, 오픈소스 작업도 함께 할 수 있습니다. 올해는 Helsing의 바르셀로나 사무실에서 열렸습니다. <a href="https://eurorust.eu/2026/activities/impl-day/">impl Day 공식 안내</a></p>
+<p>작년 파리 impl Day에서는 터미널 노트 앱 Glues를 직접 소개했습니다. 올해는 모임 규모가 더 작아 세션을 듣고 토론에 참여했습니다. 사람들과 직접 얘기할 기회는 작년보다 많았습니다.</p>
+<p>현장 시간표에는 <strong>Front</strong>, <strong>TV</strong>, <strong>Door</strong> 세 자리가 적혀 있었습니다. 오전 열한 시에 저희는 Door와 Front로 나뉘었습니다. Door에선 Jonas가 WebAssembly 운영체제 k23을 소개했고, Front에선 임베디드 Rust 개발자들이 Cortex-M 코드를 함께 살펴봤습니다.</p>
+<p><img alt="impl Day 현장 시간표에 나란히 적힌 Cortex-M 토론과 k23 소개" loading="lazy" src="../../../assets/eurorust-2026/impl-day-schedule.jpg" width="72%" /></p>
+<p><em>10월 17일 오전 시간표. 같은 줄 왼쪽에 Cortex-M 토론, 오른쪽에 k23 소개가 적혀 있습니다.</em></p>
+<p>Cortex-M 토론은 인라인 어셈블리에 쓰인 <code>nomem</code> 옵션에서 시작했습니다. 이 옵션은 컴파일러가 해당 코드에 대해 어떤 메모리 접근을 가정해도 되는지를 정합니다. 참가자들은 그 옵션을 제거하자 생성된 기계어가 달라지는 것을 확인했습니다. 이어 실제 Cortex-M 타깃에서 어떤 접근 순서를 지켜야 하는지, 그 조건을 확인할 테스트와 성능 근거는 어떻게 마련할지 이야기했습니다.</p>
+<p>해외에선 기업의 기술 문제를 함께 해결하는 컨설팅 회사를 여럿 봤습니다. 국내에서는 이런 서비스를 제공하는 회사도, 그 서비스를 찾는 기업도 직접 접해 본 적이 없어서 기술 컨설팅이 어떻게 사업으로 성립하는지 궁금했습니다. k23 소개가 끝난 뒤 Rust 컨설팅을 하는 Mainmatter의 엔지니어링 컨설턴트 Jonas Kruckenberg에게 물어봤습니다.</p>
+<p>기업의 요청에 따라 기존 시스템의 일부를 리팩터링하는 일도 맡고, 사내 팀이 Rust를 익히도록 교육하기도 한다고 했습니다. 어떤 문제 때문에 기업이 도움을 구하고, 그 요청이 실제 컨설팅 일로 어떻게 이어지는지 감이 잡혔습니다. 작년에 들었던 Mainmatter의 Redis 검색용 TrieMap 포팅 사례도 그 대화를 이해하는 데 도움이 됐습니다. <a href="https://eurorust.eu/2025/talks/rewrite-optimize-repeat/">EuroRust 2025 Redis TrieMap 발표</a> · <a href="https://www.youtube.com/watch?v=XklFGy3aUX4">Redis TrieMap 발표 영상</a></p>
+<p>coreutils에 기여하는 Alonely0와는 <code>ls</code>나 <code>timeout</code> 같은 명령어를 여러 플랫폼에서 어떻게 관리하는지 이야기했습니다. 만들고 있는 런타임 이야기를 하다가 컴파일러 공부를 어디서 시작하면 좋을지 물었더니 《Crafting Interpreters》를 추천받았습니다. 그날 바로 한국어 번역판을 구매했습니다. <a href="https://craftinginterpreters.com/">Crafting Interpreters</a></p>
+<h2 id="10-18">10월 18일 · 몬주익 라이딩과 저녁 모임</h2>
+<p>일요일에도 브롬톤을 타고 에스파냐 광장 쪽에서 몬주익으로 올라갔습니다. 카탈루냐 국립미술관 주변에서 잠시 멈춰 시내를 내려다봤습니다.</p>
+<p><img alt="카탈루냐 국립미술관 주변 전망과 나란히 세운 브롬톤 두 대" loading="lazy" src="../../../assets/eurorust-2026/montjuic-bromptons.jpg" /></p>
+<p><em>일요일 오후, 몬주익에서 내려다본 바르셀로나.</em></p>
+<p>저녁에는 작년에 Ferris 키링을 선물로 건네준 엔지니어 친구를 다시 만났습니다. El Ñaño Lepant에는 저희 둘과 그 친구, 친구의 일행 두 명까지 다섯이 모였습니다. 테이블에는 생선과 양파가 담긴 접시, 국물 요리와 Inca Kola가 올라왔습니다. 그날은 자정 무렵까지 함께 있었습니다. 수요일엔 Orhun이 예전에 공개한 Glues를 기억해 줬고, 목요일과 금요일엔 작년에 만났던 개발자들과 다시 이야기를 나눴습니다. 일요일 밤에도 작년부터 이어진 인연 덕분에 바르셀로나에서 다시 한자리에 앉을 수 있었습니다.</p>
+<p class="photo-grid photo-grid--food"><img alt="El Ñaño Lepant에서 나온 생선과 양파 요리" loading="lazy" src="../../../assets/eurorust-2026/el-nano-fish.jpg" style="object-position: center 28%" />
+<img alt="El Ñaño Lepant에서 함께 나온 국물 요리와 Inca Kola" loading="lazy" src="../../../assets/eurorust-2026/el-nano-soup.jpg" style="object-position: center top" /></p>
+<p>해외 컨퍼런스에 직접 가면 발표에서 배우는 것도 많고, 발표 사이에 다른 개발자들과 얘기할 기회도 많습니다. EuroRust에서는 유럽 곳곳에서 먼 길을 온 사람들이 모여서인지, 쉬는 시간에도 다들 대화에 적극적이었습니다. 북미 RustConf에서도 비슷한 분위기를 느꼈는데, EuroRust에서는 사람들이 모여 얘기하는 모습이 더 눈에 띄었습니다. 만들고 있는 프로젝트를 소개하다가 생각지 못한 의견을 듣고, 새 아이디어를 얻기도 했습니다.</p>
+<p>유럽 개발자들이 일과 생활의 균형을 어떻게 맞추는지 전부터 궁금했습니다. 작년과 올해 EuroRust에 참가해 유럽 여러 나라의 개발자들과 얘기하면서 각자가 일과 생활을 어떻게 꾸려 가는지 조금 더 알게 됐습니다. 제가 만난 사람들은 자기 일에 열정이 있었고, 일 밖의 생활도 잘 챙기고 있었습니다. 그 얘기를 듣다 보니 한국이나 미국, 중국에서 ‘열심히 일한다’고 할 때 기대하는 강도가 좀 과한 건 아닐까 싶기도 했습니다.</p>
+<p>작년 파리 EuroRust에서는 AI 얘기가 거의 나오지 않았고, 쓰는 사람도 많지 않아 보였습니다. AI로 작업한 기여를 받지 않았다는 얘기도 들었습니다. 미국 쪽에서 AI를 적극적으로 쓰는 모습을 많이 봐서, 올해는 EuroRust에서 만나는 개발자들도 어느 정도 활용하고 있지 않을까 싶었습니다.</p>
+<p>올해 바르셀로나에서도 제가 들은 세션에서는 AI 얘기가 거의 나오지 않았습니다. 세션 사이에 개발자들과 직접 얘기해 보니, 실제 작업에 AI를 쓰는 분들이 꽤 있어 보였습니다. 제가 봐 온 미국 쪽 분위기와 비교하면, AI를 쓴다는 걸 공개적으로 내세우는 모습은 드물었습니다.</p>
+<h2 id="gluesql">GlueSQL에서 더 살펴볼 것</h2>
+<p>현장에서 나눈 대화는 GlueSQL의 개발 방향을 잡는 데도 큰 도움이 됐습니다. 멀티모델을 지원하면 하나의 엔진으로 여러 종류의 데이터를 다룰 수 있습니다. 지원하는 모델만 늘리다 보면 각 용도에 필요한 기능을 충분히 갖추지 못해 정작 쓰기 어려운 엔진이 될 수도 있습니다. 개발자들이 오픈소스인 GlueSQL로 어떤 문제를 풀 수 있을지, 그때 꼭 필요한 기능은 무엇인지 이야기하면서 개발 우선순위를 좀 더 분명히 잡을 수 있었습니다.</p>
+<p>Blastbeat 팀은 운영 환경에서 기존 구현과 새 구현을 여러 번 비교했습니다. Vortex와 OpenTelemetry에서는 데이터를 담는 방식을 바꿔 연산이나 복사 비용을 줄이는 예를 봤습니다. 두 트랙에서 들은 사례를 나란히 놓고 보니 GlueSQL에서도 <strong>시간과 할당량을 실행 단계별로</strong> 비교해 보고 싶었습니다.</p>
+<p>예를 들어 두 버전에서 같은 데이터에 같은 SQL을 실행해 먼저 결과가 같은지 확인할 수 있습니다. 그다음에는 실행 계획을 만드는 시간, 저장소에 읽기를 요청하는 시간, 결과를 마지막 행까지 꺼내는 시간을 나눠 볼 수 있습니다. 저장소가 행을 하나씩 내주는 경로에선 읽을 준비가 끝난 시점과 마지막 행이 나온 시점 사이에 실제 읽기와 변환이 일어날 수 있습니다. 쿼리 한 건을 비교해도 구간을 어디까지 잡느냐에 따라 보이는 비용이 달라집니다. 지난 GlueSQL 노트에서 다룬 계획과 실행의 역할을 이런 구간별 측정과 연결해 보고 싶습니다. <a href="../10-04-gluesql-development-directions/">GlueSQL의 현재와 앞으로의 개발 방향</a> · <a href="https://github.com/gluesql/gluesql/pull/1974">쿼리 관측 논의</a></p>
+<p>이번 EuroRust에서는 <a href="https://github.com/panarch/caffold">Caffold</a>나 <a href="https://github.com/panarch/geam">Geam</a>에 가져가고 싶은 아이디어도 많이 얻었습니다. GlueSQL은 여러 사람에게 소개하다 보니 설명할 때 자꾸 말이 길어지는 기능이 있었습니다. 그런 기능은 개발자가 언제, 무슨 일에 쓸지부터 다시 생각해 봐야겠다고 느꼈습니다.</p>
+<p>처음 쓰는 사람이 자기 프로젝트에 바로 붙일 수 있게 만드는 건 제가 자주 놓치는 부분입니다. 이번 행사에서 개발자들과 얘기하고, 평소 커뮤니티 분들과 같이 작업하면서 그런 부분을 하나씩 알아차리고 고쳐 왔습니다. 그래서 redb 같은 스토리지를 쓰는 구체적인 용도 하나에 먼저 집중하기로 했습니다. GlueSQL을 처음 붙이는 과정과 실제 앱에 필요한 기능을 함께 다듬겠습니다.</p>
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  맨위로
+</button>
+        
+      </main>
+      
+  
+
+<footer class="notes-footer" id="site-footer">
+  <div class="notes-footer__inner md-grid">
+    <div class="notes-footer__intro">
+      <p class="notes-footer__name">GlueSQL 노트</p>
+      <p>GlueSQL 커뮤니티에서 운영하는 블로그입니다.</p>
+    </div>
+    <nav aria-labelledby="footer-notes">
+      <h2 id="footer-notes">둘러보기</h2>
+      
+  <ul class="notes-footer__links">
+    
+      
+      
+      
+        <li><a href="../../..">홈</a></li>
+      
+    
+      
+      
+      
+        <li><a href="../../../blog/">블로그</a></li>
+      
+    
+      
+      
+      
+    
+      
+      
+      
+    
+  </ul>
+
+    </nav>
+    <nav aria-labelledby="footer-gluesql">
+      <h2 id="footer-gluesql">GlueSQL</h2>
+      
+  <ul class="notes-footer__links">
+    
+      
+      
+      
+    
+      
+      
+      
+    
+      
+      
+      
+        <li><a href="https://gluesql.org/docs/">공식 문서</a></li>
+      
+    
+      
+      
+      
+        <li><a href="https://github.com/gluesql/gluesql">GitHub</a></li>
+      
+    
+  </ul>
+
+    </nav>
+  </div>
+</footer>
+
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.indexes","navigation.top","toc.follow"],"search":"../../../assets/javascripts/workers/search.b6b7e04f.min.js","tags":null,"translations":{"clipboard.copied":"클립보드에 복사됨","clipboard.copy":"클립보드로 복사","search.result.more.one":"이 문서에서 1개의 검색 결과 더 보기","search.result.more.other":"이 문서에서 #개의 검색 결과 더 보기","search.result.none":"검색어와 일치하는 문서가 없습니다","search.result.one":"1개의 일치하는 문서","search.result.other":"#개의 일치하는 문서","search.result.placeholder":"검색어를 입력하세요","search.result.term.missing":"포함되지 않은 검색어","select.version":"버전 선택"},"version":null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7f30b55.min.js"></script>
+      
+    
+  </body>
+</html>

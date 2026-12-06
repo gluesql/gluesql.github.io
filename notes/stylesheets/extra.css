@@ -169,6 +169,46 @@ body {
   line-height: 1.8;
 }
 
+.md-typeset .photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.md-typeset .photo-grid img {
+  display: block;
+  width: 100%;
+  border-radius: 0.25rem;
+}
+
+.md-typeset .photo-grid--portrait img,
+.md-typeset .photo-grid--food img {
+  object-fit: cover;
+}
+
+.md-typeset .photo-grid--portrait img {
+  aspect-ratio: 3 / 4;
+  object-position: center 60%;
+}
+
+.md-typeset .photo-grid--food img {
+  aspect-ratio: 1;
+}
+
+.md-typeset .photo-grid--food .photo-grid__rotated {
+  rotate: 90deg;
+}
+
+.md-typeset .photo-grid--mixed {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
+}
+
+@media (max-width: 36em) {
+  .md-typeset .photo-grid--mixed {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .md-typeset a {
   font-weight: 700;
   text-underline-offset: 0.2em;
