@@ -6294,10 +6294,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#example" class="md-nav__link">
+  <a href="#open-a-database" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Example
+        Open a database
       </span>
     </span>
   </a>
@@ -6316,10 +6316,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#things-to-keep-in-mind" class="md-nav__link">
+  <a href="#transactions-and-naming" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Things to keep in mind
+        Transactions and naming
       </span>
     </span>
   </a>
@@ -7554,10 +7554,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#example" class="md-nav__link">
+  <a href="#open-a-database" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Example
+        Open a database
       </span>
     </span>
   </a>
@@ -7576,10 +7576,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#things-to-keep-in-mind" class="md-nav__link">
+  <a href="#transactions-and-naming" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Things to keep in mind
+        Transactions and naming
       </span>
     </span>
   </a>
@@ -7688,51 +7688,64 @@
                   
 
 <h1 id="redb-storage">Redb Storage<a class="headerlink" href="#redb-storage" title="Permanent link">&para;</a></h1>
-<p>RedbStorage stores GlueSQL data in a single file using the
-<a href="https://github.com/cberner/redb">redb</a> embedded database. It supports ACID
-transactions.</p>
-<p>RedbStorage implements GlueSQL's <code>Store</code>, <code>StoreMut</code>, <code>Transaction</code>, <code>Index</code>,
-<code>IndexMut</code>, and <code>AlterTable</code> traits.</p>
-<h2 id="example">Example<a class="headerlink" href="#example" title="Permanent link">&para;</a></h2>
-<div class="language-rust highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">use</span><span class="w"> </span><span class="n">gluesql</span><span class="p">::{</span><span class="n">gluesql_redb_storage</span><span class="p">::</span><span class="n">RedbStorage</span><span class="p">,</span><span class="w"> </span><span class="n">prelude</span><span class="p">::</span><span class="n">Glue</span><span class="p">};</span>
+<p><code>RedbStorage</code> keeps tables and indexes in a single local file using
+<a href="https://github.com/cberner/redb">redb</a>. It runs inside your application and
+supports ACID transactions. The <code>gluesql</code> crate enables the
+<code>gluesql-redb-storage</code> feature by default.</p>
+<h2 id="open-a-database">Open a database<a class="headerlink" href="#open-a-database" title="Permanent link">&para;</a></h2>
+<p><code>RedbStorage::new</code> creates the file on the first run and opens it on later
+runs. This example records one visit each time you run it.</p>
+<div class="language-rust highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">use</span><span class="w"> </span><span class="n">gluesql</span><span class="p">::</span><span class="n">prelude</span><span class="p">::{</span><span class="n">Glue</span><span class="p">,</span><span class="w"> </span><span class="n">RedbStorage</span><span class="p">};</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">storage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RedbStorage</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="s">"data/my_db.redb"</span><span class="p">).</span><span class="n">unwrap</span><span class="p">();</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">gluesql</span><span class="p">::</span><span class="n">core</span><span class="p">::</span><span class="n">error</span><span class="p">::</span><span class="nb">Result</span><span class="o">&lt;</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">storage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RedbStorage</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="s">"visits.redb"</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">glue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Glue</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">storage</span><span class="p">);</span>
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">sql</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="s">        CREATE TABLE Foo (id INT, name TEXT);</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="s">        INSERT INTO Foo VALUES (1, 'Alice'), (2, 'Bob');</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="s">        SELECT * FROM Foo;</span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="s">    "</span><span class="p">;</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="n">glue</span><span class="p">.</span><span class="n">execute</span><span class="p">(</span><span class="s">"CREATE TABLE IF NOT EXISTS Visits (path TEXT)"</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="n">glue</span><span class="p">.</span><span class="n">execute</span><span class="p">(</span><span class="s">"INSERT INTO Visits VALUES ('/docs')"</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">glue</span><span class="p">.</span><span class="n">execute</span><span class="p">(</span><span class="s">"SELECT COUNT(*) AS visits FROM Visits"</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{result:#?}"</span><span class="p">);</span>
 </span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">payloads</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">glue</span><span class="p">.</span><span class="n">execute</span><span class="p">(</span><span class="n">sql</span><span class="p">).</span><span class="n">unwrap</span><span class="p">();</span>
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{:#?}"</span><span class="p">,</span><span class="w"> </span><span class="n">payloads</span><span class="p">);</span>
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="p">}</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">    </span><span class="n">glue</span><span class="p">.</span><span class="n">storage</span><span class="p">.</span><span class="n">close</span><span class="p">()</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>Run the program twice in the same directory. The count goes from 1 to 2.
+<code>close()</code> rolls back any uncommitted changes and reports errors when closing
+the database. You can then open the same file in the
+<a href="../../../getting-started/cli/">GlueSQL CLI</a>.</p>
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>gluesql<span class="w"> </span>--storage<span class="w"> </span>redb<span class="w"> </span>--path<span class="w"> </span>visits.redb
 </span></code></pre></div>
 <h2 id="indexes">Indexes<a class="headerlink" href="#indexes" title="Permanent link">&para;</a></h2>
-<p>Create indexes on columns or expressions with
-<a href="../../../sql-syntax/statements/data-definition/create-index/"><code>CREATE INDEX</code></a>:</p>
-<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">by_name</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">Foo</span><span class="w"> </span><span class="p">(</span><span class="n">name</span><span class="p">);</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Foo</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Alice'</span><span class="p">;</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">DROP</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">Foo</span><span class="p">.</span><span class="n">by_name</span><span class="p">;</span>
+<p>Use <a href="../../../sql-syntax/statements/data-definition/create-index/"><code>CREATE INDEX</code></a>
+to look up visits by path. GlueSQL updates the index as rows change.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">by_path</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">Visits</span><span class="w"> </span><span class="p">(</span><span class="n">path</span><span class="p">);</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Visits</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'/docs'</span><span class="p">;</span>
 </span></code></pre></div>
-<p>Indexes can be used for range queries and for <code>ORDER BY</code> in either direction.</p>
-<h2 id="things-to-keep-in-mind">Things to keep in mind<a class="headerlink" href="#things-to-keep-in-mind" title="Permanent link">&para;</a></h2>
+<p>You can also index expressions. The planner can use an index for range
+queries and for <code>ORDER BY</code> in either direction.</p>
+<h2 id="transactions-and-naming">Transactions and naming<a class="headerlink" href="#transactions-and-naming" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Nested transactions are not supported.</li>
-<li>Only one RedbStorage instance should open the same database file at a time.</li>
-<li>Table names cannot contain <code>/</code>. The names <code>__SCHEMA__</code>, <code>__GLUESQL_META__</code>,
-  and all names starting with <code>__GLUESQL_INDEX__</code> are reserved.</li>
+<li>Use <code>BEGIN</code> and <code>COMMIT</code> to group writes, or <code>ROLLBACK</code> to discard them.
+  Transactions cannot be nested.</li>
+<li>Open a file with one <code>RedbStorage</code> instance at a time.</li>
+<li>Table names cannot contain <code>/</code>. GlueSQL reserves <code>__SCHEMA__</code>,
+  <code>__GLUESQL_META__</code> and names starting with <code>__GLUESQL_INDEX__</code>.</li>
 </ul>
 <h2 id="file-format-migration">File format migration<a class="headerlink" href="#file-format-migration" title="Permanent link">&para;</a></h2>
-<p>New databases use GlueSQL storage format v5. Existing databases in formats
-v1 through v4 require migration before opening them.</p>
-<p>Back up the database first. Older GlueSQL releases cannot open the upgraded
-database.</p>
-<div class="language-shell highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>gluesql<span class="w"> </span>--storage<span class="w"> </span>redb<span class="w"> </span>--path<span class="w"> </span>data.redb<span class="w"> </span>--upgrade
+<p>New files use GlueSQL format v6. To upgrade a v5 file from GlueSQL 0.21.0,
+<strong>close all applications using the file and verify a backup first</strong>.
+Do not switch between redb 2.6 and 5.x on the same file. Opening it for
+writing with redb 5 can make redb 2.6 panic even if you run no SQL.
+To roll back, restore the backup.</p>
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>gluesql<span class="w"> </span>--storage<span class="w"> </span>redb<span class="w"> </span>--path<span class="w"> </span>visits.redb<span class="w"> </span>--upgrade
 </span></code></pre></div>
-<p>Library users can call <code>gluesql_redb_storage::migrate_to_latest(path)</code> instead.</p>
+<p>The CLI and <code>gluesql_redb_storage::migrate_to_latest(path)</code> verify a temporary
+copy before replacing the original. Allow space for one copy in the same
+directory. The upgrade requires redb file format v3 and preserves the row
+encoding.</p>
+<p>For GlueSQL formats v1–v4, first <a href="../../../releases/release-v0.21/#upgrade-existing-redb-files">upgrade a separate copy to v5 with
+GlueSQL 0.21.0</a>.</p>
 
 
 
